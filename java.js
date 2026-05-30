@@ -1,0 +1,1 @@
+const startDate = new Date("2024-08-12T00:00:00");

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Amor RD+RAY 🤎</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#66200b,#693707);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+}
+
+/* ESTRELAS */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+50%{opacity:.2;}
+}
+
+/* CORAÇÕES */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+text-align:center;
+}
+
+.glass{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.counter{
+margin:20px 0;
+font-size:1.3rem;
+font-weight:bold;
+}
+
+/* GALERIA */
+
+.slider{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+margin:20px 0;
+}
+
+.slides{
+display:flex;
+transition:.5s;
+}
+
+.slides img{
+width:100%;
+height:800px;
+object-fit:cover;
+flex-shrink:0;
+}
+
+.buttons{
+margin-top:10px;
+}
+
+.buttons button{
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* CARTA */
+
+.envelope{
+margin:30px auto;
+width:300px;
+height:200px;
+position:relative;
+cursor:pointer;
+}
+
+.cover{
+position:absolute;
+width:100%;
+height:100%;
+background:#ffccd5;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+transition:.6s;
+}
+
+.letter{
+position:absolute;
+width:90%;
+height:180px;
+background:white;
+color:#ff4d6d;
+padding:15px;
+left:5%;
+top:10px;
+border-radius:10px;
+transform:translateY(80px);
+opacity:0;
+transition:.6s;
+overflow:auto;
+}
+
+.open .cover{
+transform:translateY(-120px);
+}
+
+.open .letter{
+opacity:1;
+transform:translateY(-20px);
+}
+
+/* BOTÃO */
+
+.music{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+h1{
+font-size:2rem;
+}
+
+.slides img{
+height:250px;
+}
+
+.envelope{
+width:250px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="hearts"></div>
+
+<div class="container">
+
+<div class="glass">
+
+<h1>🤎 Eu & Você 🤎</h1>
+
+<p>O amor da minha vida.</p>
+
+<div class="counter" id="contador"></div>
+
+<!-- GALERIA -->
+
+<div class="slider">
+
+<div class="slides" id="slides">
+
+<img src="imagens/aaaa.jpeg">
+<img src="imagens/dadadad.jpeg">
+<img src="imagens/WhatsApp Image 2026-05-29 at 8.07.26 PM.jpeg">
+<img src="imagens/WhatsApp Image 2026-05-29 at 8.07.25 PM.jpeg">
+
+</div>
+
+</div>
+
+<div class="buttons">
+<button onclick="prev()">⬅</button>
+<button onclick="next()">➡</button>
+</div>
+
+<!-- CARTA -->
+
+<div class="envelope" onclick="abrirCarta()">
+
+<div class="cover">
+💌
+</div>
+
+<div class="letter">
+
+<h3>Para o amor da minha vida 🤎</h3>
+
+<br>
+
+Você transformou meus dias em momentos especiais.
+
+Cada sorriso seu ilumina meu mundo e cada abraço seu
+é o lugar onde encontro paz.
+
+Obrigado por existir.
+
+Nunca vou esquecer dos nossos momentos felizes e tristes.
+
+saiba que sempre estarei aqui pra tudo.
+
+vamos realizar todos nossos sonhos juntos.
+
+que esse dia se repita muitas vezes, sempre Eu & Você.
+
+Eu te amo infinitamente. ❤️ 🤎
+
+</div>
+
+</div>
+
+<button class="music" onclick="toggleMusic()">
+🎵 Tocar Música
+</button>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="charlie.musica.mp3/ssstik.io_1780097500029.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* CONTADOR */
+
+const inicio = new Date("2024-08-24 00:00:00");
+
+function atualizar(){
+
+const agora = new Date();
+
+let diff = agora - inicio;
+
+let segundos = Math.floor(diff/1000);
+let minutos = Math.floor(segundos/60);
+let horas = Math.floor(minutos/60);
+let dias = Math.floor(horas/24);
+
+let anos = Math.floor(dias/365);
+dias%=365;
+
+let meses = Math.floor(dias/30);
+dias%=30;
+
+horas%=24;
+minutos%=60;
+segundos%=60;
+
+contador.innerHTML=
+`${anos} anos 🤎 ${meses} meses 🤎 ${dias} dias<br>
+${horas}h ${minutos}m ${segundos}s`;
+
+}
+
+setInterval(atualizar,1000);
+
+/* GALERIA */
+
+let slide=0;
+
+function next(){
+
+slide++;
+
+if(slide>3) slide=0;
+
+document.getElementById("slides").style.transform=
+`translateX(-${slide*100}%)`;
+
+}
+
+function prev(){
+
+slide--;
+
+if(slide<0) slide=3;
+
+document.getElementById("slides").style.transform=
+`translateX(-${slide*100}%)`;
+
+}
+
+setInterval(next,4000);
+
+/* CARTA */
+
+function abrirCarta(){
+
+document.querySelector(".envelope")
+.classList.toggle("open");
+
+}
+
+/* MÚSICA */
+
+const music=document.getElementById("music");
+
+function toggleMusic(){
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+
+}
+
+/* ESTRELAS */
+
+for(let i=0;i<100;i++){
+
+let star=document.createElement("div");
+
+star.classList.add("star");
+
+star.style.width=Math.random()*3+"px";
+star.style.height=star.style.width;
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*2+"s";
+
+document.querySelector(".stars").appendChild(star);
+
+}
+
+/* CORAÇÕES */
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=
+(5+Math.random()*10)+"s";
+
+heart.style.fontSize=
+(15+Math.random()*20)+"px";
+
+heart.style.animationDelay=
+Math.random()*10+"s";
+
+document.querySelector(".hearts").appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
